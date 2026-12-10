@@ -6,7 +6,7 @@ from core import assets, charts, findings, storms, verification
 from core import ui as core_ui
 from kit import ui
 
-SOURCES = ("Test years 2021–2025 (14,606 forecasts), never seen in training or tuning; protocol fixed before "
+SOURCES = ("Test years 2021–2025, never seen in training or tuning; protocol fixed before "
            "scoring. Kp: GFZ Potsdam (doi:10.5880/Kp.0001). Comparison: NOAA SWPC 3-day forecast, 2022–2025.")
 BEST, PERS = "GRU, seed ensemble", "Persistence"
 
@@ -30,25 +30,26 @@ def event_tables():
 n_events = len(event_tables()[0])
 smaller = 1 - rmse[BEST] / rmse[PERS]
 detected, pers_detected = events.loc[BEST, "events detected"], events.loc[PERS, "events detected"]
+false_alarms = int(event_tables()[1].loc[BEST, "false-alarm episodes"])
 hss, noaa_hss = swpc.loc[BEST, "HSS"], swpc.loc["NOAA SWPC 3-day forecast", "HSS"]
 
 ui.hero("Evidence", "Can I trust the forecast?",
-        f"It is clearly better than the simple guess that Kp stays the same, and better than NOAA's 3-day forecast "
-        f"for the next block. It finds about {detected:.0%} of the storms, and it is weakest in the strongest ones.",
+        f"It is clearly better than the simple guess that Kp stays the same, and has about half the error of "
+        f"NOAA's 3-day forecast, which has to look much further ahead. It finds about {detected:.0%} of the storms, and it is weakest in the strongest ones.",
         number="Track record")
 
 ui.kpis([
     ("Error vs. \"Kp stays the same\"", f"{smaller:.0%}", "smaller",
      f"RMSE {rmse[BEST]:.2f} against {rmse[PERS]:.2f} Kp units"),
     ("Storms detected", f"{detected:.0%}", "", f"of {n_events} "
-     f"storm events 2021–2025; \"Kp stays the same\" finds {pers_detected:.0%}"),
-    ("Storm warning skill vs. NOAA", f"{hss:.2f}", f"vs {noaa_hss:.2f}", "HSS, 1 is perfect, 0 is no better than chance"),
+     f"storm events 2021–2025, with {false_alarms} false-alarm episodes; \"Kp stays the same\" finds {pers_detected:.0%}"),
+    ("Storm warning skill vs. NOAA", f"{hss:.2f}", f"vs {noaa_hss:.2f}", "HSS (1 perfect, 0 chance); ours 1 h ahead, NOAA 2.5–11.5 h: not a like-for-like race"),
 ])
 
-ui.guide("calculate", "The score is RMSE: for every 3-hour block we take the gap between forecast Kp and the Kp that "
-                      "was measured, square it, average over all 14,606 blocks and take the root. Lower is better.")
+ui.guide("calculate", f"The score is RMSE: for every 3-hour block we take the gap between forecast Kp and the Kp that "
+                      f"was measured, square it, average over all {len(data):,} blocks and take the root. Lower is better.")
 
-ui.figure("ranking", "All 13 forecasts, ordered by error", charts.ranking(scores),
+ui.figure("ranking", f"All {len(rmse)} forecasts, ordered by error", charts.ranking(scores),
                     f"The best forecast has an RMSE of {rmse[BEST]:.2f}; the simple guess has {rmse[PERS]:.2f}. "
                     "Whiskers are 95% intervals.",
                     "Test 2021–2025, paired moving-block bootstrap. GRU seed ensemble, LightGBM and 11 others.")
@@ -59,10 +60,13 @@ ui.figure("level", "Error by how strong the storm was", findings.rmse_by_level(a
           "and more): the strongest storms are underestimated.",
           "RMSE of Kp by observed Kp level, test 2021–2025.")
 
+lead = assets.finding("swpc_by_lead_time")
+lead = lead[lead["metric"] == "RMSE"].pivot_table(index="lead_h", columns="forecast", values="value")
+every = bool((lead[BEST] < lead["NOAA SWPC 3-day forecast"]).all())
 ui.figure("lead", "Against NOAA's forecast by lead time",
           findings.swpc_by_lead(assets.finding("swpc_by_lead_time"), "RMSE"),
           f"On common blocks the error is {swpc.loc[BEST, 'RMSE']:.2f} against {swpc.loc['NOAA SWPC 3-day forecast', 'RMSE']:.2f} "
-          "for NOAA, at every lead time.",
+          f"for NOAA{', lower at every lead time' if every else ''}.",
           "NOAA SWPC 3-day forecast (issued by forecasters from images of the Sun) against a 1-hour forecast "
           "from the solar wind at L1.")
 

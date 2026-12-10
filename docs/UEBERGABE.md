@@ -24,14 +24,27 @@ Jede Seite folgt derselben Reihenfolge:
 5. Eine ehrliche Grenze.
 6. Quellen.
 
-## Offen / zu prüfen
-- **Deploy auf Streamlit Community Cloud**:
-  - braucht deinen Login;
-  - New app → `TokioKral/random_navigator`, Branch `main`, Datei `streamlit_app.py`, Python 3.14;
-  - danach baut jeder Push neu.
-- **Die Geschichtstexte** (1859, 1921, 1972, 1989, 2012) sind gängiges Wissen, aber nicht mit Quellen im Projekt belegt. Vor dem Vortrag einmal querlesen.
-- Bei ruhigem Wetter (Kp 1) zeigen viele Live-Zahlen 0 %. Das stimmt, wirkt aber leer. Für die Präsentation lohnt sich die Storm-Replay-Seite (Mai 2024).
-- Die zweite App-Variante (eine lange Scrollseite) habe ich nicht gebaut.
+## Vor dem Vortrag
+- **Deploy** läuft automatisch: Das Repo ist mit Streamlit Community Cloud verbunden, jeder Push auf `main` baut neu.
+- **Why this forecast** und **What-if lab** brauchen beim ersten Aufruf nach einem Neustart über 40 s (Erklärung und Raster werden gerechnet). Beide Seiten vorher einmal öffnen, dann sind sie gecacht.
+- **Bei ruhigem Wetter** (Kp 1) zeigen viele Live-Zahlen 0 %. Das stimmt, wirkt aber leer. Für die Präsentation eignet sich **Storm replay** mit Mai 2024.
+
+## Nach der Abnahme geändert (11.12.)
+- **Startseite:** erklärt jetzt Kp und L1.
+- **Track record:** vergleicht fair mit NOAA (1 h gegen 2,5–11,5 h Vorlauf) und zeigt die Fehlalarme.
+- **Storm history:** „Kleine Stürme etwa einmal pro Woche“ statt „selten“.
+- **Data:** SYM-H und AE sind als Zusatz-Ziele benannt, nicht als Eingaben.
+- **Method:**
+  - „10 Modelle und 3 Baselines“;
+  - die Lückenfüllung ist beschrieben;
+  - der Unterschied zwischen dem vorregistrierten GRU und dem Ensemble der App ist genannt.
+- **G-Stufen-Chips** beginnen jetzt an der Sturmlinie Kp 5− (4,67). Vorher konnte „G1“ neben „No storm expected“ stehen.
+- **Feste Zahlen** (Anzahl Testblöcke, Anzahl Prognosen, NOAA-Vergleich) werden aus den Daten berechnet.
+- **Geschichtstexte** geprüft: 1859 „bis in die Karibik“ statt „nahe dem Äquator“, 1972 „unter 15 Stunden“.
+
+## Bewusst nicht gemacht
+- Die zweite App-Variante (eine lange Scrollseite): Die zehn Seiten gingen vor.
+- Holdout 2026 hat noch kein Ergebnis in der App („scored after the course“).
 
 ## Lokal starten
 ```powershell

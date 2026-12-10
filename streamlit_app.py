@@ -60,7 +60,7 @@ else:
     navigation = st.navigation(pages, position="sidebar")
     with st.sidebar:
         st.html('<p class="ss-kicker" style="margin:4px 0 0 12px">Solar Sentinel</p>')
-        st.caption(f"Geomagnetic storm forecast, one hour ahead, from the solar wind at L1. "
-                   f"{len(manifest['files'])} model and data files verified by checksum.")
+        st.caption("Forecast for the next 3-hour block, issued about one hour before it starts, from the solar wind "
+                   "measured at L1.")
 
 navigation.run()

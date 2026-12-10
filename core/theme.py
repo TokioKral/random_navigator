@@ -27,8 +27,9 @@ WINDOW_FILL = "rgba(37, 125, 224, 0.09)"
 KP_SCALE = [[0.0, "#fdf1e8"], [0.33, "#f8c9a8"], [0.5, "#f19a6c"], [0.62, "#e0673d"],
             [0.75, "#c0391f"], [0.88, "#8f1d12"], [1.0, "#5a0f08"]]
 
-G_LEVELS = [(8.5, "G5", "extreme storm"), (7.5, "G4", "severe storm"), (6.5, "G3", "strong storm"),
-            (5.5, "G2", "moderate storm"), (4.5, "G1", "minor storm"), (3.5, "", "active"),
+# thresholds at the lower third (5- = 14/3 ...), the same storm line as the forecast's warning
+G_LEVELS = [(26 / 3, "G5", "extreme storm"), (23 / 3, "G4", "severe storm"), (20 / 3, "G3", "strong storm"),
+            (17 / 3, "G2", "moderate storm"), (14 / 3, "G1", "minor storm"), (3.5, "", "active"),
             (2.5, "", "unsettled"), (-1.0, "", "quiet")]
 
 

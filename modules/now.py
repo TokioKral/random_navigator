@@ -2,11 +2,20 @@
 import pandas as pd
 import streamlit as st
 
-from core import charts, live, swpc, theme
+from core import assets, charts, live, swpc, theme
 from kit import data, ui
 
 SOURCES = ("Solar wind: NOAA SWPC real-time solar wind (L1). Kp nowcast: GFZ Potsdam (doi:10.5880/Kp.0001). "
            "Official 3-day forecast: NOAA SWPC.")
+
+
+def swpc_claim():
+    """One sentence on the test result against NOAA, computed from the findings table."""
+    lead = assets.finding("swpc_by_lead_time")
+    lead = lead[lead["metric"] == "RMSE"].pivot_table(index="lead_h", columns="forecast", values="value")
+    ratio = (lead["GRU, seed ensemble"] / lead["NOAA SWPC 3-day forecast"])
+    return (f"On 2022–2025 ours had {ratio.min():.0%} to {ratio.max():.0%} of NOAA's error, "
+            f"depending on how far ahead NOAA forecast.")
 
 
 @st.fragment(run_every="5min")
@@ -25,7 +34,8 @@ def page():
     storm = fc["warning"]
     verdict = "Storm warning" if storm else ("Active, but no storm expected" if kp >= 3.5 else "No storm expected")
     level = f'{fc["g"]} {fc["g_words"]}' if fc["g"] else fc["g_words"]
-    lede = (f"Our forecast for {start:%H:%M}–{end:%H:%M} UTC is Kp {ui.kp_text(kp)}: "
+    lede = (f"Our forecast for {start:%H:%M}–{end:%H:%M} UTC is Kp {ui.kp_text(kp)} (Kp runs from 0 to 9 and "
+            "measures how disturbed Earth's magnetic field is): "
             + ("a geomagnetic storm is likely." if storm else
                f"{'restless' if kp >= 3.5 else 'calm'} conditions, below the storm line of Kp 5−."))
     ui.hero("Forecast", "Is a storm coming in the next three hours?", lede, number="Now")
@@ -43,7 +53,7 @@ def page():
         ("Chance of a storm", f'{fc["probability"]:.0%}', "", "storm = Kp 5− or more"),
         ("Warning time", (f'{fc["delay_min"]:.0f}' if fc["delay_min"] == fc["delay_min"] else "–"), "min", "solar wind travel time from L1 to Earth"),
         ("Kp right now", ui.kp_text(fc["window"]["last_kp"]), "", "GFZ nowcast, last finished block"),
-        ("Measured", f'{fc["distance_mkm"]:.1f}', "million km", f'away, by {ui.esc(fc["source"])}'),
+        ("Measured", f'{fc["distance_mkm"]:.1f}', "million km", f'towards the Sun, at the L1 point ({ui.esc(fc["source"])})'),
     ])
 
     blocks = data.blocks_24h(fc)
@@ -68,8 +78,7 @@ def page():
             ui.figure("swpc", "NOAA SWPC 3-day forecast next to ours",
                       swpc.comparison_figure(issue, ours, fc["state"]["kp_nowcast"].dropna(), now=fc["now"]),
                       "NOAA forecasts three days ahead from pictures of the Sun; Solar Sentinel forecasts one block "
-                      "ahead from the solar wind already on its way. On 2021–2025 ours had about half the error of "
-                      "NOAA's at every lead time.",
+                      "ahead from the solar wind already on its way. " + swpc_claim(),
                       "NOAA SWPC 3-day forecast (text product), GFZ Kp nowcast, Solar Sentinel.")
         except live.LiveDataError as error:
             st.warning(f"The NOAA 3-day forecast is not available right now: {error}")

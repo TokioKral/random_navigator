@@ -8,7 +8,7 @@ SOURCES = ("Physics: textbook values (NOAA SWPC, Parker model), rounded. Histori
 
 ui.hero("Story", "What happens between the Sun and us?",
         "A knot of magnetic field snaps on the Sun. Days later its field can open a door into Earth's own field, "
-        "and the storm that follows can reach the power grid. Solar Sentinel watches the last hour of that way.",
+        "and the storm that follows can reach the power grid. Solar Sentinel watches the last hour of that journey.",
         number="Sun to Earth")
 
 ui.guide("explain", "Think of a garden hose. The Sun sprays out a gust of water, and we can only see how hard it "
@@ -50,7 +50,7 @@ ui.h2("4 · Faster than expected")
 ui.clip("clip4_history", "1859, 1972, 1989 and 2024: storms have surprised us before.")
 st.write("In 1859 the Carrington storm made telegraph machines spark. In August 1972 a solar cloud arrived in about "
          "15 hours, much faster than forecasters expected, and sea mines exploded off Vietnam. In May 2024 aurora "
-         "was seen as far south as Germany. A spacecraft at L1 now sees such a cloud about an hour before it hits.")
+         "was seen across Germany and even further south. A spacecraft at L1 now sees such a cloud about an hour before it hits.")
 
 ui.note("a warning does not stop a storm, but it lets operators prepare, for example by switching a transformer "
         "off before the current arrives.")

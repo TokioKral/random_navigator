@@ -32,7 +32,8 @@ ui.steps([
                                         "shifted to Earth's bow shock, 1995–2026."),
     ("Target", "GFZ Kp", "The Kp index of geomagnetic disturbance, 0 to 9 in thirds. Final values for training and "
                          "scoring, the nowcast for live use. Hp30 and Hp60 come from GFZ as well."),
-    ("Extra signals", "WDC Kyoto", "SYM-H and AE, two further measures of how disturbed Earth's field is."),
+    ("Extra targets", "WDC Kyoto", "SYM-H and AE, two further measures of how disturbed Earth's field is. Extra "
+                                     "training targets for one model variant, not inputs."),
     ("Live", "NOAA RTSW", "The real-time solar wind from the spacecraft at L1, the input of the live forecast."),
     ("Comparison", "NOAA SWPC", "The official 3-day Kp forecast, used as the yardstick in the track record."),
 ])
@@ -49,7 +50,7 @@ fig = go.Figure(go.Bar(x=[t / 3 for t in thirds.index], y=thirds.values, width=0
                        marker_color=[theme.kp_colour(t / 3) for t in thirds.index],
                        customdata=[ui.kp_text(t / 3) for t in thirds.index],
                        hovertemplate="Kp %{customdata}: %{y:,} blocks<extra></extra>"))
-fig.update_layout(xaxis_title="observed Kp", yaxis_title="3-hour blocks (log scale)", yaxis_type="log", bargap=0.1,
+fig.update_layout(xaxis_title="observed Kp", yaxis_title="3-hour blocks (log scale)", yaxis_type="log", yaxis_tickvals=[1, 10, 100, 1000, 10000], bargap=0.1,
                   height=360, showlegend=False)
 fig.add_vline(x=ui.STORM_KP - 1 / 6, line_dash="dot", line_color=theme.WARNING,
               annotation_text="storm line, Kp 5−", annotation_position="top right")

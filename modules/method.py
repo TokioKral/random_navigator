@@ -15,18 +15,19 @@ rmse = scores[scores["metric"] == "RMSE of Kp, all forecasts"].set_index("foreca
 gain = 1 - rmse[BEST] / rmse[PERS]
 
 ui.hero("Behind it", "How was it built?",
-        f"Six steps, from 31 years of measurements to a live forecast. The best of 13 models makes {gain:.0%} "
+        f"Six steps, from 31 years of measurements to a live forecast. The best of 10 models and 3 baselines makes {gain:.0%} "
         f"smaller errors than simply repeating the last Kp, on five years it never saw. Kp is the 0 to 9 index of "
         f"how much Earth's magnetic field is disturbed.", number="Method")
 
 ui.steps([
     ("1", "Data", "Minute-by-minute solar wind from NASA OMNI and the official Kp index from GFZ Potsdam. "
                   "<b>31 years</b> (1995–2026)."),
-    ("2", "Cleaning and gaps", "Short gaps are filled and every filled minute is marked, so the models know. "
+    ("2", "Cleaning and gaps", "Short gaps are filled with the last measured value, only from minutes before the forecast is issued, "
+                               "and every filled minute is marked, so the models know. "
                                "A forecast needs <b>144 of 180</b> minutes."),
     ("3", "Targets and baselines", "The target is the Kp of the next 3-hour block. Bars to beat: persistence, "
                                    f"climatology, a physical formula. Persistence error: <b>{rmse[PERS]:.2f} Kp</b>."),
-    ("4", "13 models compared", "Tree models, neural networks for sequences and two foundation models, all on the "
+    ("4", "10 models, 3 baselines", "Tree models, neural networks for sequences and two foundation models, all on the "
                                 f"same blocks. Best error: <b>{rmse[BEST]:.2f} Kp</b>."),
     ("5", "Pre-registered test", "Hypotheses and metrics were written down and fingerprinted before any test score "
                                  "existed. <b>14,606</b> forecasts, scored once."),
@@ -41,8 +42,9 @@ ui.steps([
     ("Seeds", "Three networks, one answer", "Each network starts from different random numbers and learns slightly "
                                             "different things. Their mean is steadier than any single one; their "
                                             "spread shows doubt."),
-    ("LightGBM", "The second opinion", "A tree model on 68 hand-made physical features. The GRU ensemble beats it "
-                                       "in error (H1) but not significantly in warning skill (H2)."),
+    ("LightGBM", "The second opinion", "A tree model on 68 hand-made physical features. The pre-registered GRU (mean of 3 "
+                                       "seeds) beats it in error (H1) but not significantly in warning skill (H2). The "
+                                       "app runs the retrained seed ensemble of the same design; both are in the ranking."),
 ])
 
 ui.h2("How the uncertainty is made")
@@ -73,7 +75,7 @@ with st.expander("Go deeper: what is in the data and how was it split?"):
         "solar wind for the live forecast.\n"
         "- **Kp:** GFZ Potsdam, final values for training and scoring, the nowcast for live inputs.\n"
         "- **Split in time:** training 1995–2015, validation 2016–2020 for every choice, test 2021–2025 used once, "
-        "2026 as an unseen holdout.")
+        "2026 as an unseen holdout, scored after the course.")
     core_ui.download_table(hyp, "Pre-registered hypotheses (CSV)", "solarsentinel_primary_hypotheses.csv",
                            "dl_method_hyp")
     st.page_link("modules/trust.py", label="How good was it in practice? The track record →")

@@ -87,7 +87,9 @@ ui.figure("replay-kp", "Kp block by block: forecast and what happened",
 
 with ui.figure_panel("replay-wind", "The solar wind behind it"):
     quantity = st.radio("Solar wind", list(replay.QUANTITIES), format_func=lambda q: replay.QUANTITIES[q][0],
-                        horizontal=True, key="replay_quantity")
+                        horizontal=True, key="replay_quantity",
+                        help="Newell coupling combines speed, field strength and direction into one number for how "
+                             "much energy the solar wind can pass into Earth's field.")
     ui.chart(replay.solar_wind_animation(solar_wind, blocks, quantity), "replay-wind")
     st.html('<p class="ss-fig__take"><b>Takeaway:</b> Bz (the north-south direction of the magnetic field in the solar '
             'wind) turning south and a high speed open the door for a storm. The shaded part is the 3 hours each '

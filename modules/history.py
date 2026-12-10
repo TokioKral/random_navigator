@@ -21,8 +21,8 @@ events = event_table(data, core_ui.forecast_keys())
 may24 = evaluation[pd.to_datetime(evaluation["target_block_utc"]).dt.strftime("%Y-%m") == "2024-05"]
 may24_kp = float(may24["observed_kp"].max())
 ui.hero("Story", "How often does this happen, and what did it do?",
-        f"Strong storms are rare, but they do happen. In 2021–2025 the data hold {len(events)} storm events; "
-        f"the strongest, in May 2024, reached Kp {ui.kp_text(may24_kp)}. Earlier ones switched off power grids "
+        f"Minor storms come about once a week ({len(events)} in 2021–2025); strong ones are rare. "
+        f"The strongest, in May 2024, reached Kp {ui.kp_text(may24_kp)}. Earlier ones switched off power grids "
         "and telegraphs.", number="Storm history")
 
 
@@ -32,12 +32,12 @@ def g_chip(kp):
 
 # (sort date, label, title, text, chip); the Kp index only exists since 1932, so older chips are estimates
 documented = [
-    ("1859-09-01", "Sep 1859", "Carrington storm", "The strongest storm on record. Aurora was seen near the equator, "
-     "and telegraph machines sparked.", ui.chip("estimated G5", state="storm")),
+    ("1859-09-01", "Sep 1859", "Carrington storm", "The strongest storm on record. Aurora was seen as far south as the "
+     "Caribbean, and telegraph machines sparked.", ui.chip("estimated G5", state="storm")),
     ("1921-05-14", "May 1921", "Railroad storm", "Telegraph and railway signals failed across the US and Europe.",
      ui.chip("estimated G5", state="storm")),
-    ("1972-08-04", "Aug 1972", "Faster than forecast", "A solar cloud crossed the Sun-Earth distance in about 15 "
-     "hours, not the expected two to three days. Sea mines exploded off Vietnam.", ""),
+    ("1972-08-04", "Aug 1972", "Faster than forecast", "A solar cloud crossed the Sun-Earth distance in under 15 "
+     "hours instead of the usual two to three days. Sea mines exploded off Vietnam.", ""),
     ("1989-03-13", "Mar 1989", "Québec blackout", "Ground currents tripped the grid. Millions of people lost power "
      "for about nine hours.", ui.chip("G5", state="storm")),
     ("2012-07-23", "Jul 2012", "Near miss", "A cloud as fast as the 1859 one crossed Earth's orbit, but Earth was "
@@ -56,7 +56,7 @@ ui.steps([(label, title, text, chip) for _, label, title, text, chip in rows])
 st.caption("Before 1932 there is no Kp index: the G levels of 1859 and 1921 are estimates from later studies. "
            "G scale: G1 minor to G5 extreme (NOAA SWPC).")
 
-ui.h2("The storms in our data, 2021–2026")
+ui.h2("The storms in our data, 2021–2025")
 ui.figure("calendar", "Every day since 2021, darkest hue = strongest block",
           storms.storm_calendar(evaluation),
           f"{len(events)} storm events (Kp 5− or more) in 2021–2025; each dark cell is a day with a strong block.",
