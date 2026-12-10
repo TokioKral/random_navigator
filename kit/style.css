@@ -34,10 +34,9 @@
 /* navigation (st.navigation, position="sidebar") */
 [data-testid="stSidebar"] { background: var(--ss-bg-deep); border-right: 1px solid var(--ss-line); }
 [data-testid="stSidebarNav"] { padding-top: 8px; }
-[data-testid="stNavSectionHeader"], [data-testid="stNavSectionHeader"] span {
-  font-family: var(--ss-label); font-size: 11px !important; font-weight: 500; letter-spacing: .28em; text-transform: uppercase;
-  color: var(--ss-muted); margin: 24px 0 6px; padding-left: 12px;
-}
+/* only the label gets the kicker style: letter-spacing or uppercase on the header would break its icon ligature */
+[data-testid="stNavSectionHeader"] { color: var(--ss-muted); margin: 24px 0 6px; padding-left: 12px; }
+[data-testid="stNavSectionHeader"] [data-testid="stIconMaterial"] { color: var(--ss-muted); letter-spacing: normal; text-transform: none; }
 [data-testid="stSidebarNavLink"] {
   display: block; border-radius: var(--ss-r-sm); padding: 8px 12px; border-left: 3px solid transparent;
   color: var(--ss-soft); text-decoration: none; font-size: 16px;
