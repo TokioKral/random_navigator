@@ -60,8 +60,8 @@ Eine **saubere, allumfassende Streamlit-App**, die Vorhersage, Geschichte, Metho
 | **4 · Fundament** | Neues App-Gerüst: Navigation, Theme, gemeinsame Bausteine (`ui/`), Caching; `core/` unverändert übernehmen | App startet, alle Prüfsummen ok, Selbsttests grün | developing-with-streamlit, baumeister | ✅ |
 | **5 · Die Top 10 bauen** | in dieser Reihenfolge: 1 Jetzt → 2 Karte → 7 Vertrauen → 3 Warum → 5 Replay → 4 Story → 8 Methode → 9 Daten → 10 Archiv → 6 What-if | jede Seite mit Screenshot (Computer und Handy) und Selbsttest | baumeister, dataviz | ✅ |
 | **6 · Medien** | Die 4 Clips und die Sturm-Animation einbinden, Standbilder als Ersatz | Clips laufen, Seite lädt in unter 3 s | – | ✅ |
-| **7 · Qualität** | Code-Review, Last (Cache, NOAA-Ausfall), Barrierefreiheit (Kontrast, Alt-Texte), Texte vereinfachen, Abnahme | Mängelliste abgearbeitet | pruefer, ponytail-review, abnahme, humanizer, datenschutz | ⬜ |
-| **8 · Release** | README, Deploy-Anleitung, Übergabebericht; Push nur nach Karls Regel | `docs/UEBERGABE.md`, App lokal grün | schreiber | ⬜ |
+| **7 · Qualität** | Code-Review, Last (Cache, NOAA-Ausfall), Barrierefreiheit (Kontrast, Alt-Texte), Texte vereinfachen, Abnahme | Mängelliste abgearbeitet | pruefer, ponytail-review, abnahme, humanizer, datenschutz | ✅ |
+| **8 · Release** | README, Deploy-Anleitung, Übergabebericht; Push nur nach Karls Regel | `docs/UEBERGABE.md`, App lokal grün | schreiber | ✅ |
 
 **Kontrollpunkte für den Nachtlauf:**
 - Nach jeder Phase: Commit lokal, Screenshot und eine kurze Notiz in `docs/LOG.md`.
@@ -80,4 +80,4 @@ Eine **saubere, allumfassende Streamlit-App**, die Vorhersage, Geschichte, Metho
 | 11.12.2026 | Navigation in 4 Gruppen statt 3 (Forecast, Story, Evidence, Behind it) | jede Gruppe beantwortet eine Frage des roten Fadens |
 | 11.12.2026 | Alte Seiten `views/` entfernt; Seiten liegen in `modules/`, Bausteine in `kit/` | eine Stelle für jede Seite, keine doppelten Stile |
 | 11.12.2026 | Zweite App-Variante (eine lange Scrollseite) nicht gebaut | Qualität der zehn Seiten ging vor |
-
+| 11.12.2026 | Deploy offen | Community Cloud braucht Karls Login; Repo ist fertig vorbereitet |
