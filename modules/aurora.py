@@ -59,18 +59,6 @@ def page():
         st.caption("Chance = probability that the Kp that actually happens reaches the Kp the city needs. "
                    "Dark sky = the sun is at least 12° below the horizon at the middle of the block.")
 
-    with st.expander("Go deeper: how is this computed?"):
-        st.markdown(
-            "- **Geomagnetic latitude.** The aurora follows Earth's magnetic field, not the geographic "
-            "latitude. We use the centred dipole of the World Magnetic Model 2025 (geomagnetic north pole at "
-            "80.79° N, 72.76° W).\n"
-            "- **Kp needed.** After the NOAA SWPC scales the aurora reaches 60° geomagnetic latitude at Kp 5 "
-            "(G1), 55° at Kp 6, 50° at Kp 7, 45° at Kp 8 and 40° at Kp 9. At quiet times it lies near 67°. "
-            "In between we interpolate in a straight line.\n"
-            "- **Chance.** From the 10%, 50% and 90% quantiles of the forecast we get the probability that the "
-            "real Kp reaches the Kp a place needs.\n"
-            "- **Darkness.** The sun must be 12° below the horizon (end of nautical twilight).")
-
     ui.note("the limit is approximate. It describes an aurora low on the northern horizon, in a dark and clear "
             "sky, near local midnight. Clouds and city lights are not in the forecast.", limit=True)
     ui.home_link()

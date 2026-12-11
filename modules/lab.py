@@ -66,31 +66,32 @@ ui.figure("lab-map", "Where is the storm line?",
           "Forecast Kp for each Bz and speed of the new regime; everything else as in your preset. "
           "GRU seed ensemble.", height=430)
 
-with st.expander("Go deeper: change a real storm"):
-    windows = assets.scenario_windows()
-    names = list(windows["case_names"])
-    issue = pd.to_datetime(windows["issue_utc"], utc=True)
-    replay = assets.replay_forecasts().set_index("issue_utc")
-    storm = st.selectbox("Storm", names, key="lab_real_storm")
-    idx = np.flatnonzero(windows["case_names"][windows["case"]] == storm)
-    labels = [f"{issue[i]:%d %b %Y %H:%M} UTC (observed Kp {windows['observed_kp'][i]:.2f})" for i in idx]
-    peak = int(np.argmax(windows["observed_kp"][idx]))
-    i = int(idx[labels.index(st.selectbox("Issue time of the forecast", labels, index=peak, key="lab_real_issue"))])
-    row = replay.loc[issue[i]]
-    a, b, c = st.columns(3)
-    bz_f = a.slider("Bz multiplied by (negative flips south and north)", -2.0, 2.0, 1.0, 0.1, key="lab_real_bz")
-    v_off = b.slider("Speed changed by (km/s)", -300, 300, 0, 10, key="lab_real_v")
-    n_f = c.slider("Density multiplied by", 0.2, 3.0, 1.0, 0.1, key="lab_real_n")
-    raw0, filled0 = windows["raw"][i:i + 1].astype(np.float64), windows["filled"][i:i + 1].astype(np.float64)
-    raw1, filled1 = scenario.modify_window(raw0, filled0, bz_f, v_off, n_f)
-    f0 = scenario.forecast(ensemble, rules, raw0, row["last_kp"], row["target_block_utc"], filled0)
-    f1 = scenario.forecast(ensemble, rules, raw1, row["last_kp"], row["target_block_utc"], filled1)
-    ui.kpis([("Observed", ui.kp_text(row["observed_kp"]), "Kp", "what happened in this block"),
-             ("Forecast as issued", ui.kp_text(f0["kp"]), "Kp", "real solar wind"),
-             ("With your changes", ui.kp_text(f1["kp"]), "Kp", verdict(f1)[0].lower())])
-    for _, text in scenario.outside_experience(scenario.window_summary(raw1), assets.scenario_reference(),
-                                               row["last_kp"])[:1]:
-        st.warning(text + ". The forecast extrapolates and is less reliable.")
+ui.h2("Change a real storm")
+st.caption("Take the real solar wind of a past storm, change it, and see what the forecast would have said.")
+windows = assets.scenario_windows()
+names = list(windows["case_names"])
+issue = pd.to_datetime(windows["issue_utc"], utc=True)
+replay = assets.replay_forecasts().set_index("issue_utc")
+storm = st.selectbox("Storm", names, key="lab_real_storm")
+idx = np.flatnonzero(windows["case_names"][windows["case"]] == storm)
+labels = [f"{issue[i]:%d %b %Y %H:%M} UTC (observed Kp {windows['observed_kp'][i]:.2f})" for i in idx]
+peak = int(np.argmax(windows["observed_kp"][idx]))
+i = int(idx[labels.index(st.selectbox("Issue time of the forecast", labels, index=peak, key="lab_real_issue"))])
+row = replay.loc[issue[i]]
+a, b, c = st.columns(3)
+bz_f = a.slider("Bz multiplied by (negative flips south and north)", -2.0, 2.0, 1.0, 0.1, key="lab_real_bz")
+v_off = b.slider("Speed changed by (km/s)", -300, 300, 0, 10, key="lab_real_v")
+n_f = c.slider("Density multiplied by", 0.2, 3.0, 1.0, 0.1, key="lab_real_n")
+raw0, filled0 = windows["raw"][i:i + 1].astype(np.float64), windows["filled"][i:i + 1].astype(np.float64)
+raw1, filled1 = scenario.modify_window(raw0, filled0, bz_f, v_off, n_f)
+f0 = scenario.forecast(ensemble, rules, raw0, row["last_kp"], row["target_block_utc"], filled0)
+f1 = scenario.forecast(ensemble, rules, raw1, row["last_kp"], row["target_block_utc"], filled1)
+ui.kpis([("Observed", ui.kp_text(row["observed_kp"]), "Kp", "what happened in this block"),
+         ("Forecast as issued", ui.kp_text(f0["kp"]), "Kp", "real solar wind"),
+         ("With your changes", ui.kp_text(f1["kp"]), "Kp", verdict(f1)[0].lower())])
+for _, text in scenario.outside_experience(scenario.window_summary(raw1), assets.scenario_reference(),
+                                           row["last_kp"])[:1]:
+    st.warning(text + ". The forecast extrapolates and is less reliable.")
 
 with st.expander("Go deeper: do the three networks agree?"):
     base_raw = scenario.build_window(p)
@@ -98,10 +99,6 @@ with st.expander("Go deeper: do the three networks agree?"):
     ui.chart(scenario.member_fan(f_base, f, (f"preset: {preset_name.lower()}", "your scenario")), "lab-fan")
     st.caption("The forecast is the mean of three networks trained with different random seeds. A wide spread "
                "means the model is unsure about this scenario.")
-
-with st.expander("Go deeper: the storm landscape in 3D"):
-    ui.chart(scenario.surface_3d(BZ_GRID, SPEED_GRID, grid, (speed, bz, f["kp"])), "lab-3d")
-    st.caption("The same grid as the map, as a surface. The plane is the storm line; the marker is your scenario.")
 
 st.page_link("modules/replay.py", label="See the forecast through a real storm →")
 ui.footer(SOURCES)

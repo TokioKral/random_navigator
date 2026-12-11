@@ -80,18 +80,16 @@ def diagrams():
 
 chosen = ["GRU, seed ensemble", "LightGBM", "Persistence", "NOAA SWPC 3-day forecast"]
 chosen = [c for c in chosen if c in names][:3]
-with st.expander("Go deeper: is it better for every kind of user? (Murphy diagram)"):
+with st.expander("Go deeper, for data scientists: Murphy, Taylor and reliability diagrams"):
     d = diagrams()
+    st.markdown("**Is it better for every kind of user?** (Murphy diagram)")
     st.caption("A forecast that is lower at every threshold is better for every user, whatever Kp they care about.")
     ui.chart(verification.murphy_figure(d["t"], d["murphy"], chosen, "", "threshold θ (Kp)", storm_line=True),
              "trust-murphy")
-
-with st.expander("Go deeper: does it keep the right spread? (Taylor diagram)"):
+    st.markdown("**Does it keep the right spread?** (Taylor diagram)")
     st.caption("Correlation, standard deviation and centred error of Kp in one picture; the observation sits at 1.")
-    ui.chart(verification.taylor_figure(diagrams()["taylor"], chosen), "trust-taylor")
-
-with st.expander("Go deeper: when it says 30%, does it happen 30% of the time? (reliability)"):
-    d = diagrams()
+    ui.chart(verification.taylor_figure(d["taylor"], chosen), "trust-taylor")
+    st.markdown("**When it says 30%, does it happen 30% of the time?** (reliability)")
     colour = verification.colours(names, [BEST])[BEST]
     ui.chart(verification.reliability_figure(d["curves"], d["decomposition"], BEST, colour), "trust-reliability")
 
