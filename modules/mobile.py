@@ -40,6 +40,7 @@ def page():
     for t in fig.select_traces(selector=dict(mode="markers+text")):   # label only cities worth a look
         t.text = [s if not s.endswith(" 0%") or s.split()[0] in GERMANY else "" for s in t.text]
     fig.update_layout(width=None, height=320, margin=dict(l=0, r=0, t=0, b=0), showlegend=False)
+    fig.update_geos(domain=dict(x=[0.0, 1.0], y=[0.0, 1.0]))
     fig.layout.annotations = ()
     fig.update_traces(marker_showscale=False, selector=dict(mode="markers"))
     fig.update_traces(textfont_size=10, selector=dict(mode="markers+text"))

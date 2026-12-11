@@ -42,9 +42,27 @@ Jede Seite folgt derselben Reihenfolge:
 - **Feste Zahlen** (Anzahl Testblöcke, Anzahl Prognosen, NOAA-Vergleich) werden aus den Daten berechnet.
 - **Geschichtstexte** geprüft: 1859 „bis in die Karibik“ statt „nahe dem Äquator“, 1972 „unter 15 Stunden“.
 
+## Phase 9 und 10 (11.12., zweiter Durchgang)
+- **Variante B:** „Everything on one page“ (Link in der Seitenleiste, `/onepage`). Sechs Stationen in Vortragsreihenfolge: Now, Aurora, Sun to Earth, Track record, May 2024, Method.
+- **FAQ-Seite** (`/faq`):
+  - 108 Fragen aus Sicht von etwa 50 Zuhörern, gespeichert in `assets/faq.json`.
+  - Die ersten 7 sind aufgeklappt, die übrigen findet eine Stichwortsuche, auch mit deutschen Wörtern.
+- **Now:** Unter der Prognose-Karte stehen jetzt drei Kacheln:
+  - die Streuung der 3 GRU-Netze;
+  - die Hp30- und Hp60-Prognose, jeweils der Höchstwert im Block, aus dem Multi-Task-GRU. Dieses Modell war nicht Teil des vorregistrierten Tests.
+- **Diagramme:** Die Werkzeugleiste und Zoom per Ziehen sind überall aus. Die Aurora-Karte lässt sich weiter drehen; sie ist größer und hat die Legende unten.
+- **Kontrast:** Schalter und Beschriftungen in hellen Karten sind dunkel. Der Regionswechsel der Karte steht außerhalb der Karte.
+- **Replay:** Die Play/Pause-Knöpfe verdecken die Zeitangabe nicht mehr.
+- **Sternenhintergrund** nur im Hauptbereich (CSS, drei Ebenen kleiner Sterne).
+- **Abnahme:** Die Punkte 1–11 sind umgesetzt, unter anderem:
+  - Die Warnschwelle wurde auf Out-of-fold-Vorhersagen 1995–2015 festgelegt, nicht auf der Validierung.
+  - Die FAQ-Antworten zu RMSE und Accuracy sind geschärft.
+  - Historische Replays sind als Trainingsjahre markiert.
+  - Holdout 2026 steht jetzt mit RMSE 0,75 in der App.
+- **Offen:** Die NOAA-Verhältniszahl und die Persistenz-RMSE werden aus `data/` berechnet; die Abnahme konnte sie nicht prüfen.
+
 ## Bewusst nicht gemacht
 - Die zweite App-Variante (eine lange Scrollseite): Die zehn Seiten gingen vor.
-- Holdout 2026 hat noch kein Ergebnis in der App („scored after the course“).
 
 ## Lokal starten
 ```powershell

@@ -10,7 +10,15 @@ from core import theme
 
 KIT_DIR = Path(__file__).resolve().parent
 ASSETS = KIT_DIR.parent / "assets"
-PLOT_CONFIG = {"displaylogo": False, "toImageButtonOptions": {"format": "png", "scale": 2}}
+# No toolbar and no drag-to-zoom: on a projector a stray drag zooms a chart with no visible way back.
+# Maps keep dragging (it rotates the globe); hover tooltips stay everywhere.
+PLOT_CONFIG = {"displayModeBar": False, "scrollZoom": False}
+
+
+def _calm(fig):
+    if not any(getattr(t, "type", "") in ("scattergeo", "choropleth") for t in fig.data):
+        fig.update_layout(dragmode=False)
+    return fig
 STORM_KP = 14 / 3            # Kp 5-, NOAA G1
 DISCLAIMER = "Research prototype, not an official space weather forecast."
 
@@ -76,7 +84,7 @@ def figure(key, title, fig, takeaway, source, height=None):
     with st.container(key=f"ss-fig-{key}"):
         st.html(f'<p class="ss-fig__title">{title}</p>')
         if fig is not None:
-            st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, theme=None, key=f"chart-{key}")
+            st.plotly_chart(_calm(fig), width="stretch", config=PLOT_CONFIG, theme=None, key=f"chart-{key}")
         st.html(f'<p class="ss-fig__take"><b>Takeaway:</b> {takeaway}</p><p class="ss-fig__source">{source}</p>')
 
 
@@ -87,9 +95,22 @@ def figure_panel(key, title):
     return box
 
 
+def aurora_layout(fig, height=640):
+    """The aurora map full width with its legend below: the side panel of core.aurora does not fit a card."""
+    fig.update_geos(domain=dict(x=[0.0, 1.0], y=[0.0, 1.0]))
+    fig.layout.annotations = ()   # the side text on infrastructure is shown on the Now page instead
+    fig.update_layout(title_text="", height=height, width=None, margin=dict(l=0, r=0, t=0, b=90),
+                      legend=dict(orientation="h", x=0, xanchor="left", y=-0.02, yanchor="top", font=dict(size=15)))
+    for t in fig.data:   # the one trace that carries the chance colour bar
+        if t.marker is not None and t.marker.colorbar is not None and t.marker.colorbar.title.text:
+            t.marker.colorbar.update(orientation="h", x=0.0, xanchor="left", y=1.0, yanchor="bottom", len=0.4,
+                                     thickness=10, title=dict(text="chance of seeing the aurora", side="top"))
+    return fig
+
+
 def chart(fig, key):
     """A bare Plotly chart in the light template (inside figure_panel)."""
-    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, theme=None, key=f"chart-{key}")
+    st.plotly_chart(_calm(fig), width="stretch", config=PLOT_CONFIG, theme=None, key=f"chart-{key}")
 
 
 def note(text, limit=False):

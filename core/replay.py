@@ -31,8 +31,10 @@ def _controls(labels, menu_y):
     menus = [dict(type="buttons", direction="left", x=0, xanchor="left", y=menu_y, yanchor="top", showactive=False,
                   pad=dict(r=8, t=0), buttons=buttons, font=dict(size=13, color=theme.INK), bgcolor="#f3f4f7",
                   bordercolor="#8a8f9c")]
-    slider = [dict(active=0, x=0.17, len=0.83, xanchor="left", y=menu_y + 0.02, yanchor="top", pad=dict(t=0, b=0),
-                   currentvalue=dict(prefix="issued ", suffix=" UTC", font=dict(size=13, color=theme.INK)),
+    # the issue time sits at the slider's right end, so the buttons on the left never cover it in a narrow card
+    slider = [dict(active=0, x=0.22, len=0.78, xanchor="left", y=menu_y + 0.02, yanchor="top", pad=dict(t=0, b=0),
+                   currentvalue=dict(prefix="issued ", suffix=" UTC", xanchor="right",
+                                     font=dict(size=13, color=theme.INK)),
                    tickcolor="#8a8f9c", font=dict(size=11, color=theme.MUTED), steps=steps)]
     return menus, slider
 

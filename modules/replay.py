@@ -8,7 +8,7 @@ from kit import ui
 
 SOURCES = ("Forecasts: Solar Sentinel GRU seed ensemble, issued about one hour before each block. Observed Kp: GFZ "
            "Potsdam (doi:10.5880/Kp.0001). Solar wind: NASA OMNI (replay) at Earth's bow shock.")
-SOURCE_OPTIONS = ["Featured storms 2024–2026", "Every storm 2021–2026", "Historic storms 1995–2017"]
+SOURCE_OPTIONS = ["Featured storms 2024–2026", "Every storm 2021–2026", "Historic storms 1995–2017 (training years)"]
 
 
 @st.cache_data(show_spinner=False)
@@ -98,8 +98,7 @@ with ui.figure_panel("replay-wind", "The solar wind behind it"):
 
 with st.expander("Go deeper: the whole window at once, and downloads"):
     from core import charts
-    st.plotly_chart(charts.kp_timeline(blocks, "", show_persistence="persistence_kp" in blocks), width="stretch",
-                    theme=None, key="chart-replay-static")
+    ui.chart(charts.kp_timeline(blocks, "", show_persistence="persistence_kp" in blocks), "replay-static")
     st.caption("Persistence = the last finished Kp repeated, the bar a forecast has to beat.")
     core_ui.download_table(blocks.reset_index(drop=True), "Forecasts of this window (CSV)",
                            f"solarsentinel_replay_{t0:%Y%m%d}.csv", "dl_replay")

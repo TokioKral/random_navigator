@@ -6,7 +6,7 @@ from core import assets, charts, live, swpc, theme
 from kit import data, ui
 
 SOURCES = ("Solar wind: NOAA SWPC real-time solar wind (L1). Kp nowcast: GFZ Potsdam (doi:10.5880/Kp.0001). "
-           "Official 3-day forecast: NOAA SWPC.")
+           "Official 3-day forecast: NOAA SWPC. Hp30/Hp60 training targets: GFZ Potsdam Hpo index.")
 
 
 def swpc_claim():
@@ -48,6 +48,17 @@ def page():
         meta=f'{ui.chip(level, kp)} &nbsp; likely range Kp {ui.kp_text(lo)} to {ui.kp_text(hi)} · '
              f'updated {fc["now"]:%H:%M} UTC',
         kp=kp, kp_note=f"Kp forecast ({kp:.2f})")
+
+    r = fc["r"]
+    seeds = sorted(k for k in r if k.startswith("member_"))
+    ui.kpis([
+        ("Spread of the 3 networks", f"{min(float(r[k]) for k in seeds):.1f}–{max(float(r[k]) for k in seeds):.1f}",
+         "Kp", "same GRU trained 3 times with different random starts; the forecast is their mean"),
+        ("Hp30 forecast, highest half hour", f'{float(r["hp30_max"]):.1f}', "",
+         "like Kp but per 30 min and open-ended; a peak, so usually above Kp. The storm line is for Kp only"),
+        ("Hp60 forecast, highest hour", f'{float(r["hp60_max"]):.1f}', "",
+         "same, per hour. Both from a second GRU (multi-task), not part of the pre-registered test"),
+    ])
 
     ui.kpis([
         ("Chance of a storm", f'{fc["probability"]:.0%}', "", "storm = Kp 5− or more"),

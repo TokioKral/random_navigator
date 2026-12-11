@@ -2,7 +2,7 @@
 import pandas as pd
 import streamlit as st
 
-from core import aurora, theme
+from core import aurora
 from kit import data, ui
 
 SOURCES = ("Forecast: Solar Sentinel GRU seed ensemble on NOAA SWPC real-time solar wind. Geomagnetic latitude: "
@@ -35,16 +35,16 @@ def page():
     if note:
         st.html(f'<p class="ss-note is-limit"><b>Note:</b> {ui.esc(note)}</p>')
 
-    box = ui.figure_panel("aurora-map", "Where the aurora may be seen")
+    # a region switch on the navy page (not inside the light card), so the theme's own contrast applies
+    view = st.radio("Centre the globe on", list(aurora.VIEWS), horizontal=True, key="aurora-view",
+                    help="The globe can also be turned by dragging it with the mouse.")
+    box = ui.figure_panel("aurora-map", f"Where the aurora may be seen ({view})")
     with box:
-        view = st.segmented_control("Map view", list(aurora.VIEWS), default="Europe", key="aurora-view",
-                                    label_visibility="collapsed")
-        view = view or "Europe"
-        ui.chart(aurora.aurora_map(kp, lo, hi, q, middle, view), "aurora-map")
+        ui.chart(ui.aurora_layout(aurora.aurora_map(kp, lo, hi, q, middle, view), height=720), "aurora-map")
         st.html(f'<p class="ss-fig__take"><b>Takeaway:</b> The thick line is how far south the aurora may reach at '
                 f'{limit:.0f}° geomagnetic latitude; the dashed lines are the likely range (Kp {ui.kp_text(lo)} to '
                 f'{ui.kp_text(hi)}). Green is the chance of seeing it, grey is daylight.</p>'
-                '<p class="ss-fig__source">Map for the middle of the block. Forecast: Solar Sentinel; '
+                '<p class="ss-fig__source">Drag the globe to turn it. Map for the middle of the block. Forecast: Solar Sentinel; '
                 'limits: NOAA SWPC G scale.</p>')
 
     ui.figure("outlook", "Which Kp does each city need?",

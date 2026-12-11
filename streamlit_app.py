@@ -44,8 +44,11 @@ pages = {
     "Behind it": [
         st.Page(M / "method.py", title="Method", help="How the models were built and tested."),
         st.Page(M / "data.py", title="Data", help="Where the data come from and what they cover."),
+        st.Page(M / "faq.py", title="FAQ", help="The questions people ask most, and a keyword search for the rest."),
         # reserve page: reachable by URL only, never in the menu
         st.Page(M / "team.py", title="Team", url_path="team", visibility="hidden"),
+        # variant B: everything on one scrolling page, linked from the sidebar
+        st.Page(M / "onepage.py", title="All on one page", url_path="onepage", visibility="hidden"),
     ],
 }
 
@@ -62,5 +65,6 @@ else:
         st.html('<p class="ss-kicker" style="margin:4px 0 0 12px">Solar Sentinel</p>')
         st.caption("Forecast for the next 3-hour block, issued about one hour before it starts, from the solar wind "
                    "measured at L1.")
+        st.page_link(M / "onepage.py", label="Everything on one page", icon=":material/view_day:")
 
 navigation.run()

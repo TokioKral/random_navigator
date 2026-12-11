@@ -13,14 +13,7 @@
 /* ---------- Streamlit shell ---------- */
 .stApp, [data-testid="stAppViewContainer"] {
   background-color: var(--ss-bg);
-  /* quiet starfield: a few fixed points, no image request */
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.35) 50%, transparent 51%),
-    radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,.28) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 64% 72%, rgba(255,255,255,.22) 50%, transparent 51%),
-    radial-gradient(1px 1px at 33% 88%, rgba(255,255,255,.25) 50%, transparent 51%),
-    radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,.3) 50%, transparent 51%),
-    radial-gradient(1200px 600px at 85% -10%, rgba(255,181,71,.07), transparent 60%);
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(255,181,71,.07), transparent 60%);
   background-attachment: fixed;
   color: var(--ss-soft); font-family: var(--ss-sans);
 }
@@ -219,3 +212,52 @@
 [data-testid="stSidebarNavLink"] { padding: 5px 12px; min-height: 0; height: auto; line-height: 1.35; margin: 1px 0; }
 [data-testid="stSidebarNavLink"] [data-testid="stMarkdownContainer"] p { font-size: 15px; margin: 0; }
 [data-testid="stSidebarNavLink"][aria-current="page"] [data-testid="stMarkdownContainer"] p { font-weight: 600; color: var(--ss-text); }
+
+/* widgets and captions inside a light figure card: dark ink instead of the page's light text */
+[class*="st-key-ss-fig"] label, [class*="st-key-ss-fig"] label p,
+[class*="st-key-ss-fig"] [data-testid="stWidgetLabel"] p,
+[class*="st-key-ss-fig"] [data-testid="stCaptionContainer"],
+[class*="st-key-ss-fig"] [data-testid="stCaptionContainer"] p { color: var(--ss-ink) !important; }
+[class*="st-key-ss-fig"] [data-testid="stCaptionContainer"] p { color: var(--ss-ink-muted) !important; }
+[class*="st-key-ss-fig"] [data-testid="stTooltipIcon"] svg { stroke: var(--ss-ink-muted); }
+[class*="st-key-ss-fig"] [data-testid="stButtonGroup"] button { background: #fff; color: var(--ss-ink); border-color: #c9ccd5; }
+[class*="st-key-ss-fig"] [data-testid="stButtonGroup"] button[aria-checked="true"],
+[class*="st-key-ss-fig"] [data-testid="stButtonGroup"] button[kind*="Active"] { background: #fff4e0; border-color: var(--ss-accent); }
+
+/* one-page variant: chapter links under the hero */
+.ss-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 8px; }
+.ss-toc a { font-family: var(--ss-label); font-size: 13px; color: var(--ss-paper, #fbfaf8); text-decoration: none;
+  border: 1px solid rgba(251,250,248,.25); border-radius: 999px; padding: 6px 14px; }
+.ss-toc a:hover { border-color: var(--ss-accent); color: var(--ss-accent); }
+
+/* starfield in the main area only (sidebar keeps its plain navy): three tiled layers of small stars, no image request */
+[data-testid="stMain"] {
+  background-image:
+    radial-gradient(1px 1px at 32.4% 15.1%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 65.1% 7.2%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 53.6% 36.6%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 5.8% 50.7%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 3.7% 43.4%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 7.0% 9.1%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 42.5% 82.7%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 12.4% 22.3%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 62.7% 94.8%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 57.7% 39.7%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 97.6% 4.7%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 85.8% 29.0%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 14.4% 11.8%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 30.8% 81.6%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 18.1% 58.2%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 63.9% 37.2%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 54.8% 6.3%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 6.0% 20.6%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 68.0% 42.8%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 31.4% 58.6%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(2px 2px at 45.3% 30.0%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 79.4% 69.9%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 24.4% 57.4%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 52.5% 87.5%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 72.9% 28.8%, rgba(255,255,255,0.7) 50%, transparent 51%);
+  background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 610px 610px, 610px 610px, 610px 610px, 610px 610px, 610px 610px, 610px 610px, 610px 610px, 610px 610px, 930px 930px, 930px 930px, 930px 930px, 930px 930px, 930px 930px;
+  background-attachment: fixed;
+}

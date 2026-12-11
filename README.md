@@ -18,6 +18,8 @@ the Sun to the power grid, and shows how good the forecast was on five years it 
 | | What-if lab | When does solar wind become a storm? |
 | Behind it | Method | How was it built? |
 | | Data | What data went in? |
+| | FAQ | About 100 questions, 7 open, the rest found by keyword |
+| (sidebar link) | Everything on one page | Variant B: the six main stops as one scrolling page |
 
 Phones get one compact page automatically (`?view=desktop` opens the full site, `?view=mobile` the phone page).
 
