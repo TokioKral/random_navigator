@@ -65,7 +65,7 @@ def page():
                     "that group counts as an input too.")
     ui.note("the explanation shows what the model uses, not what the Sun physically does. A group that moves the "
             "forecast is a clue, not proof of cause.", limit=True)
-    st.page_link("modules/now.py", label="Back to the storm forecast →")
+    ui.home_link()
     ui.footer(SOURCES)
 
 

@@ -55,5 +55,5 @@ st.write("In 1859 the Carrington storm made telegraph machines spark. In August 
 ui.note("a warning does not stop a storm, but it lets operators prepare, for example by switching a transformer "
         "off before the current arrives.")
 ui.h2("This last hour is what Solar Sentinel forecasts")
-st.page_link("modules/now.py", label="See the forecast for the next three hours →")
+ui.home_link("See the live forecast for the next three hours")
 ui.footer(SOURCES)

@@ -88,6 +88,12 @@ def figure(key, title, fig, takeaway, source, height=None):
         st.html(f'<p class="ss-fig__take"><b>Takeaway:</b> {takeaway}</p><p class="ss-fig__source">{source}</p>')
 
 
+def home_link(label="Back to the live storm forecast"):
+    """The way back to the start page, styled as a pill with a home icon (.st-key-ss-home in style.css)."""
+    with st.container(key="ss-home"):
+        st.page_link("modules/now.py", label=label, icon=":material/home:")
+
+
 def figure_panel(key, title):
     """A light panel to fill yourself (for widgets or several charts); use as a context manager."""
     box = st.container(key=f"ss-fig-{key}")

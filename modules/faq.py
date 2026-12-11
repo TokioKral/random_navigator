@@ -23,16 +23,11 @@ def score(item, words):
 
 faq = questions()
 ui.hero("Behind it", "Questions and answers",
-        f"The {SHOWN} questions we hear most are answered below. For the other {len(faq) - SHOWN}, type a few words: "
+        f"The {SHOWN} questions we hear most are answered below. For all {len(faq)}, type a few words in the search: "
         "the best matches appear.", number="FAQ")
 
-for item in faq[:SHOWN]:
-    with st.expander(item["q"], expanded=True):
-        st.write(item["a"])
-
-ui.h2("Search all questions")
-text = st.text_input("Keywords", placeholder="e.g. accuracy, aurora, L1, why one hour, RMSE",
-                     key="faq-search")
+text = st.text_input("Search all questions", placeholder="Type a few words, e.g. accuracy, aurora, L1, RMSE",
+                     key="faq-search", icon=":material/search:")
 STOP = {"why", "and", "not", "the", "how", "what", "was", "ist", "der", "die", "das", "und", "wie", "warum"}
 words = [w for w in re.findall(r"[\wäöüß-]+", text.lower()) if len(w) > 2 and w not in STOP or w in ("l1", "kp")]
 if words:
@@ -47,5 +42,9 @@ if words:
 else:
     topics = sorted({it["topic"] for it in faq})
     st.caption(f"{len(faq)} questions on: {', '.join(topics)}.")
+    ui.h2("The questions we hear most")
+    for item in faq[:SHOWN]:
+        with st.expander(item["q"], expanded=True):
+            st.write(item["a"])
 
 ui.footer("Answers: Solar Sentinel team, from the test results and the sources named on each page.")

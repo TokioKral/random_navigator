@@ -73,7 +73,7 @@ def page():
 
     ui.note("the limit is approximate. It describes an aurora low on the northern horizon, in a dark and clear "
             "sky, near local midnight. Clouds and city lights are not in the forecast.", limit=True)
-    st.page_link("modules/now.py", label="Back to the storm forecast →")
+    ui.home_link()
     ui.footer(SOURCES)
 
 
