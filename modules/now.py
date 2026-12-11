@@ -1,11 +1,20 @@
 """Now: is a geomagnetic storm coming in the next three hours?"""
 import streamlit as st
 
-from core import charts, theme
+from core import assets, charts, live, swpc, theme
 from kit import data, ui
 
 SOURCES = ("Solar wind: NOAA SWPC real-time solar wind (L1). Kp nowcast: GFZ Potsdam (doi:10.5880/Kp.0001). "
-           "Hp30/Hp60 training targets: GFZ Potsdam Hpo index.")
+           "Official 3-day forecast: NOAA SWPC. Hp30/Hp60 training targets: GFZ Potsdam Hpo index.")
+
+
+def swpc_claim():
+    """One sentence on the test result against NOAA, computed from the findings table."""
+    lead = assets.finding("swpc_by_lead_time")
+    lead = lead[lead["metric"] == "RMSE"].pivot_table(index="lead_h", columns="forecast", values="value")
+    ratio = (lead["GRU, seed ensemble"] / lead["NOAA SWPC 3-day forecast"])
+    return (f"On 2022–2025 ours had {ratio.min():.0%} to {ratio.max():.0%} of NOAA's error, "
+            f"depending on how far ahead NOAA forecast.")
 
 
 @st.fragment(run_every="5min")
@@ -71,6 +80,19 @@ def page():
     ui.steps(rows[i:i + 3], now=0)   # this level and the next two: what would change if it got stronger
     st.caption("Levels after the NOAA SWPC space weather scales (G1 to G5).")
 
+    with st.expander("Go deeper: how does this compare with the official NOAA forecast?"):
+        try:
+            issue = data.swpc_state(data.bucket(30))
+            ours = blocks.dropna(subset=["gru_kp"]).rename(columns={"target_block_utc": "block_utc", "gru_kp": "kp",
+                                                                    "gru_interval_lo": "lo", "gru_interval_hi": "hi"})
+            ui.figure("swpc", "NOAA SWPC 3-day forecast next to ours",
+                      swpc.comparison_figure(issue, ours, fc["state"]["kp_nowcast"].dropna(), now=fc["now"]),
+                      "NOAA forecasts three days ahead from pictures of the Sun; Solar Sentinel forecasts one block "
+                      "ahead from the solar wind already on its way. " + swpc_claim(),
+                      "NOAA SWPC 3-day forecast (text product), GFZ Kp nowcast, Solar Sentinel.")
+        except live.LiveDataError as error:
+            st.warning(f"The NOAA 3-day forecast is not available right now: {error}")
+
     with st.expander("Go deeper: what did the solar wind look like?"):
         sw = data.solar_wind_24h(fc)
         figs = charts.solar_wind_figures(sw, shade=[data.input_window(fc)], now=fc["now"], height=220)
@@ -79,7 +101,6 @@ def page():
         for name in ("field", "speed", "density"):
             ui.chart(figs[name], f"now-sw-{name}")
         st.page_link("modules/why.py", label="Which of these pushed the forecast up or down? →")
-    st.page_link("modules/trust.py", label="How does it compare with NOAA's official forecast? Track record →")
 
     ui.note("the forecast covers only the next 3-hour block. A storm that begins with a sudden turn of the "
             "magnetic field can be seen only once that solar wind reaches L1, about an hour before it hits Earth.",
